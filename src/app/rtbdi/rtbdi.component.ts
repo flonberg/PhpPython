@@ -15,6 +15,7 @@ export class RtbdiComponent {
     constructor(private http: HttpClient) {}
 
     ngOnInit() {
+      
         this.runPhpTask({ message: 'Hello from Angular!' }).subscribe(response => {
           this.data = response;
           console.log('Response from PHP:', response);
@@ -26,5 +27,8 @@ export class RtbdiComponent {
     runPhpTask(data: object): Observable<any> {
       const url = 'http://roblackboard19/dev/FJL_BB/Python/hello.php'; // Update with your actual PHP endpoint
       return this.http.post(url, { data });
+    }
+    test() {
+      console.log('Test function called');
     }
 }
