@@ -1,34 +1,39 @@
 import { Component } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
-import { Observable } from 'rxjs';
-import { JsonPipe } from '@angular/common';
+import { CommonModule } from '@angular/common';
+import { TaskService } from '../task.service';
 
 @Component({
   selector: 'app-rtbdi',
   standalone: true,
-  imports: [JsonPipe],
+  imports: [CommonModule],
   templateUrl: './rtbdi.component.html',
-  styleUrls: ['./rtbdi.component.css']
+  styleUrl: './rtbdi.component.css',
 })
 export class RtbdiComponent {
-  data: any;
-    constructor(private http: HttpClient) {}
+  loading = false;
+  cleanedText = '';
+  errorMessage = '';
 
-    ngOnInit() {
-      
-        this.runPhpTask({ message: 'Hello from Angular!' }).subscribe(response => {
-          this.data = response;
-          console.log('Response from PHP:', response);
-        }, error => {
-          console.error('Error:', error);
-        });
-    }
+  constructor(private taskService: TaskService) {}
 
-    runPhpTask(data: object): Observable<any> {
-      const url = 'http://roblackboard19/dev/FJL_BB/Python/hello.php'; // Update with your actual PHP endpoint
-      return this.http.post(url, { data });
-    }
-    test() {
-      console.log('Test function called');
-    }
+  onLoadRtbdi(): void {
+    this.loading = true;
+    this.errorMessage = '';
+    this.cleanedText = '';
+
+    this.taskService.runPhpTask({}).subscribe({
+      next: (res) => {
+        if (res.success) {
+          this.cleanedText = res.cleaned_text ?? '';
+        } else {
+          this.errorMessage = res.error ?? 'Unknown error';
+        }
+        this.loading = false;
+      },
+      error: (err) => {
+        this.errorMessage = 'Request failed: ' + (err.message ?? err);
+        this.loading = false;
+      },
+    });
+  }
 }

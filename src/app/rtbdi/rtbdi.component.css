@@ -1,0 +1,17 @@
+.dicom-dump {
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 13px;
+  line-height: 1.5;
+  white-space: pre;
+  overflow-x: auto;
+  background: #1e1e1e;
+  color: #d4d4d4;
+  padding: 16px;
+  border-radius: 6px;
+  max-height: 600px;
+  overflow-y: auto;
+}
+
+.error {
+  color: #c0392b;
+}

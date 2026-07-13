@@ -1,3 +1,7 @@
-<p>rtbdi works!</p>
-<p>{{ data }}</p>
-<pre>{{ data | json }}</pre>
+<button (click)="onLoadRtbdi()" [disabled]="loading">
+  {{ loading ? 'Loading...' : 'Load RTBDI' }}
+</button>
+
+<p *ngIf="errorMessage" class="error">{{ errorMessage }}</p>
+
+<pre *ngIf="cleanedText" class="dicom-dump">{{ cleanedText }}</pre>

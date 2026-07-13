@@ -12,7 +12,7 @@
 header('Content-Type: application/json');
 
 // ---- Configuration -----------------------------------------------------
-// Adjust these two paths for your environment.
+// Adjust these two paths for your environment. 
 if (strtoupper(substr(PHP_OS, 0, 3)) === 'WIN') {
     $PYTHON_BIN = getenv('PYTHON_BIN') ?: 'C:\\Program Files\\Python312\\python.exe';
 } else {
